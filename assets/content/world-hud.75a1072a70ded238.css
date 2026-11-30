@@ -877,7 +877,6 @@ body[data-sheet=bag] #farm-world-panel button{white-space:nowrap}
 #farm-world-panel .farm-button-reason{font:inherit}
 #farm-world-panel .farm-ticket{flex-wrap:wrap}
 body.world-page:has(dialog:modal) #farm-world-panel:not(:modal),
-body.world-page:has(dialog:modal) #village-decor-picker,
 body.world-page:has(dialog:modal) .in-world-confirm{visibility:hidden}
 body.world-page .race-overlay [data-k=result]{box-sizing:border-box;max-height:48dvh;overflow:auto}
 body.world-page .race-overlay [data-k=result] p{color:var(--ink)!important}
@@ -1020,7 +1019,7 @@ body.world-page button.horse-follow-button img{width:24px;height:24px;background
 }
 body.world-page.pc-frame #farm-next-task.quest-tracker:has(progress:not([hidden])){height:auto!important;min-height:max-content;flex:none;overflow:visible}
 body.world-page.pc-frame #farm-next-task.quest-tracker progress:not([hidden]){position:static;width:100%;margin:3px 0 0}
-body.world-page :is(.quest-tracker-label,#village-decor-picker p,.race-row small){word-break:keep-all;text-wrap:pretty}
+body.world-page :is(.quest-tracker-label,.race-row small){word-break:keep-all;text-wrap:pretty}
 body.world-page #home-decor-bar [data-place]:not([hidden]){display:block;margin:4px auto;background:#e0ecd1;color:#354b2d;min-height:44px}
 body.world-page .in-world-ring button span:last-child{max-width:100%;word-break:keep-all;overflow-wrap:anywhere}
 
@@ -1579,7 +1578,7 @@ body.plot-map-open #world-quest-fold,
 body:has(.world-interact-prompt[data-interaction=market-stall]:not([hidden])) .in-world-work-sign{visibility:hidden!important}
 .world-interact-prompt span{display:grid;place-items:center;font:700 23px/1 "Segoe UI Emoji",system-ui,sans-serif;pointer-events:none}
 .world-interact-prompt img{width:31px;height:31px;object-fit:contain}
-.world-interact-caption{position:absolute;top:100%;margin-top:4px;white-space:nowrap;padding:3px 8px;border-radius:7px;background:#fff2cc;color:#583b22;border:1px solid #855931;font:700 15px/1.25 system-ui,sans-serif;pointer-events:none}
+.world-interact-caption{position:absolute;top:100%;margin-top:4px;white-space:nowrap;max-width:160px;box-sizing:border-box;overflow:hidden;text-overflow:ellipsis;padding:3px 8px;border-radius:7px;background:#fff2cc;color:#583b22;border:1px solid #855931;font:700 15px/1.25 system-ui,sans-serif;pointer-events:none}
 .world-interact-prompt .world-interact-key{position:absolute;top:-3px;left:calc(100% - 1px)}
 #world-map{position:relative}
 #world-map .world-ride-key{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:1px solid #a77749;border-radius:4px;background:#fff7dc;color:#634429;padding:2px 4px;font:700 12px/1 system-ui,sans-serif}
@@ -1999,7 +1998,7 @@ body.world-page #world-chat:not(.chat-faded) .chat-list{transition:none}
 @keyframes practice-view-in{from{opacity:.25}to{opacity:1}}
 body.pc-frame .world-practice-card{left:calc(var(--pc-inline) + 15px);right:auto}
 body.world-practice-broadcast.race-result-open .race-commentary{top:35%;bottom:auto}
-.world-practice-card header,.world-practice-card>div,.world-practice-card li,.practice-race-result header {
+.world-practice-card header,.world-practice-card .game-difficulty,.world-practice-card li,.practice-race-result header {
  display:flex;align-items:center;justify-content:space-between;gap:8px;
 }
 .world-practice-card p,.world-practice-card ol,.practice-race-result ol{margin:6px 0}
@@ -2008,8 +2007,8 @@ body.world-practice-broadcast.race-result-open .race-commentary{top:35%;bottom:a
 .world-practice-card li small{display:block;font-weight:400}
 .practice-ready{font-size:15px}
 .world-practice-card button,.practice-race-result button{min-height:44px}
-.world-practice-card>div{justify-content:flex-start;flex-wrap:wrap;margin-top:8px}
-.world-practice-card>div:has([data-practice^="watch-"]){justify-content:space-between}
+.world-practice-card>div>div{display:flex;justify-content:flex-start;flex-wrap:wrap;gap:6px;margin-top:8px}
+.world-practice-card>div>div:has([data-practice^="watch-"]){justify-content:space-between}
 .practice-race-result ol{max-height:min(32dvh,340px);overflow:auto}
 .practice-race-result li{display:grid;grid-template-columns:3em 1fr auto;gap:8px;padding:4px 0;border-bottom:1px solid #f6efd840}
 .practice-race-result .mine{color:#623215;background:#f8e5b8;font-weight:800}
@@ -2370,14 +2369,14 @@ body.world-page.pc-frame:has(.farm-world-training:not([hidden])) #world-pc-frame
 .training-meter i{display:block;width:var(--after);height:100%;border-radius:inherit;background:#66965d;animation:training-gain .85s ease-out both}
 @keyframes training-gain{from{width:var(--before)}to{width:var(--after)}}
 @media(prefers-reduced-motion:reduce){.training-meter i{animation:none}}
-.training-lap-result footer{display:grid;grid-template-columns:1.2fr 1fr;gap:8px;margin-top:7px}
-body.world-page #farm-world-panel .training-lap-result footer button:first-child{background:#39664e!important;color:#fff9e9!important}
+.training-lap-result .game-result-actions{display:grid;grid-template-columns:1.2fr 1fr;gap:8px;margin-top:7px}
+body.world-page #farm-world-panel .training-lap-result .game-result-actions button:first-child{background:#39664e!important;color:#fff9e9!important}
 @media (orientation:landscape) and (max-height:500px){
  body[data-sheet=training] #farm-world-panel[data-world-sheet]{inset:66px 12px auto auto;width:min(365px,54vw);max-width:54vw;max-height:calc(100dvh - 78px);padding:8px 12px}
  body.world-page[data-sheet=trainingResult] #farm-world-panel[data-world-sheet][open]{padding:12px 16px;width:min(640px,calc(100vw - 24px))}
  .training-lap-result{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:15px}
  .training-outcome{align-content:center}
- .training-lap-result footer{grid-column:1/-1}
+ .training-lap-result .game-result-actions{grid-column:1/-1}
  .training-stars{font-size:36px}
 }
 
@@ -2753,6 +2752,7 @@ body.world-page.pc-frame:has(#world-market-news:not([hidden])) #farm-unlock-bann
 #forest-nights .forest-role-picker{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;color:var(--ink)}
 #forest-nights .forest-role-picker button{padding:3px;font:inherit}
 #forest-nights .forest-role-picker [aria-pressed=true]{outline:2px solid var(--leaf-deep)}
+#forest-nights .forest-role-picker :is(p,.game-difficulty){grid-column:1/-1}
 #forest-nights .forest-role-picker p{grid-column:1/-1;margin:2px 0}
 #forest-nights [data-camp-hud] [data-rules]{margin-left:0;min-width:44px;color:var(--ink)}
 #forest-nights .game-card button:hover{transform:none}
@@ -2774,7 +2774,10 @@ body.world-page.pc-frame:has(#world-market-news:not([hidden])) #farm-unlock-bann
 .game-frame .game-card{display:flex;flex-direction:column;gap:10px;width:100%;overflow:auto;overscroll-behavior:contain;padding:15px}
 .game-frame .game-card h2{font:700 24px/1.1 var(--font-hand);margin:0}
 .game-frame .game-room-heading,.game-frame .game-room-list li{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.game-frame .game-buttons{display:flex;gap:6px}
+.game-frame .game-buttons,.game-result-actions{display:flex;gap:6px}
+.game-result-actions button{flex:1;min-height:44px}
+.game-result-actions:empty,.game-result-actions[hidden]{display:none}
+#rhythm-lobby .game-guide{pointer-events:auto}
 .game-frame .game-buttons button{flex:1;white-space:nowrap;padding:5px 8px}
 .game-frame :is(.game-room-list,.game-members){list-style:none;margin:0;padding:0}
 .game-frame .game-room-list li{border-top:1px solid var(--frame-rim);padding:7px 0}
@@ -2847,11 +2850,13 @@ body.world-page:has(.game-frame:is(dialog[open],:not(dialog):not([hidden]))) :is
 .pickup-glint::after{content:'✦';position:absolute;left:-4px;top:-8px;color:#fff2ba;font:700 21px/1 sans-serif}
 .pickup-combo{translate:-50% -50%;padding:0 4px;border:1px solid #c58a47;border-radius:8px;background:#fff1ce;color:#694222;font:900 16px/1.15 Gaegu,sans-serif;white-space:nowrap}
 #forest-nights [data-forest-map] small i:nth-of-type(2){border-radius:50%;background:#ff8c9e}
-.game-frame .game-difficulty{display:flex;gap:5px}.game-frame .game-difficulty button{flex:1;min-height:44px;font-size:15px;white-space:nowrap}.game-frame .game-difficulty [aria-pressed=true]::before{content:'✓ '}
+.game-difficulty{display:flex;gap:5px}.game-difficulty[hidden]{display:none}.game-difficulty button{flex:1;min-width:0;min-height:44px;font-size:15px;white-space:nowrap}
+body.world-page .world-practice-card .game-difficulty button{padding-inline:6px!important}.game-difficulty [aria-pressed=true]::before{content:'✓ '}
 /* 게임 설명 카드 공통(game-guide.js, 규칙집 160번) */
 .game-guide{position:fixed;inset:0;margin:auto;z-index:40;width:min(420px,calc(100% - 24px));height:fit-content;max-height:calc(100dvh - 24px);overflow:auto;box-sizing:border-box;padding:12px 14px;border:3px solid #211c3d;border-radius:18px;background:#fff8e6;color:#211c3d;box-shadow:0 8px 0 #211c3d33;display:grid;gap:6px}
 .game-guide[hidden]{display:none}
 .game-guide :is(h3,p){margin:0}
+.farm-world-panel .game-guide header{position:static;background:none}
 .game-guide header,.game-guide footer,.game-guide-progress{display:flex;align-items:center;gap:8px}
 .game-guide [data-place]{background:#ffe08a;border-radius:14px;padding:3px 10px;font-weight:800}
 .game-guide [data-close]{margin-inline-start:auto}
@@ -2866,7 +2871,7 @@ body.world-page:has(.game-frame:is(dialog[open],:not(dialog):not([hidden]))) :is
 .game-guide [data-dots] [data-seen]{background:#5d4a9a}
 .game-guide [data-prev]{margin-inline-end:auto}
 .game-guide button[hidden]{display:none}
-@media(max-height:460px){.game-guide{grid-template-columns:auto 1fr;column-gap:12px}.game-guide :is(header,footer,.sg-guide-progress){grid-column:1/-1}.game-guide-art{grid-row:2/5;flex-wrap:wrap;max-width:190px;align-content:center}.game-guide-art canvas{width:56px;height:56px}}
+@media(max-height:460px){.game-guide{grid-template-columns:auto 1fr;column-gap:12px}.game-guide :is(header,footer,.game-guide-progress){grid-column:1/-1}.game-guide-art{grid-row:2/5;flex-wrap:wrap;max-width:190px;align-content:center}.game-guide-art canvas{width:56px;height:56px}}
 .game-guide-art span{font-size:min(56px,13vw);line-height:1.2}
 .business-plots-warn{margin:6px 0;padding:8px 10px;border:2px solid #d9822b;border-radius:10px;background:#fff1d6;color:#6b3a07;font-weight:700}.business-plots-note{margin:6px 0;padding:6px 10px;border-radius:10px;background:#eef3e4;color:#31573f}
 
@@ -2882,13 +2887,14 @@ body.world-page.ui-v2.pc-frame nav.world-travel button[data-go=villageEntrance]{
 .game-guide-art>*{flex:0 1 84px;min-width:0;width:auto!important;height:auto!important;aspect-ratio:1;max-width:84px}
 @media(max-height:460px){.game-guide-art{flex-wrap:wrap}.game-guide-art>*{flex-basis:52px;max-width:56px}}
 /* 2026-11-30 대표님 "땅을 글자로 보여주고 사라고하면 어딘줄알고삼?": 투자 농지는 지도에서 고르고, 카드가 고른 땅을 가리지 않습니다. */
-#farm-plot-map[data-business] aside{width:340px;max-height:calc(100dvh - 190px);overflow:auto;overscroll-behavior:contain;padding:10px 14px;font-size:16px}
-#farm-plot-map[data-business] aside label{display:flex;align-items:center;gap:6px;margin:4px 0}
-#farm-plot-map[data-business] aside select{flex:1;min-width:0;min-height:40px;font:inherit;font-size:15px}
-#farm-plot-map[data-business] aside dl{margin:6px 0}
-#farm-plot-map[data-business] aside dd{margin:0;text-align:right;overflow-wrap:anywhere}
-#farm-plot-map[data-business] aside .farm-world-actions{display:flex;gap:8px;position:sticky;bottom:-10px;padding:6px 0 4px;background:#fff8e8}
-#farm-plot-map[data-business] aside .business-plots-warn{font-size:15px}
+body.world-page #farm-plot-map[data-business] aside{width:340px;max-height:calc(100dvh - 190px);overflow:auto;overscroll-behavior:contain;padding:10px 14px;font-size:16px}
+body.world-page #farm-plot-map[data-business] aside label{display:flex;align-items:center;gap:6px;margin:4px 0}
+body.world-page #farm-plot-map[data-business] aside select{flex:1;min-width:0;min-height:40px;font:inherit;font-size:15px}
+body.world-page #farm-plot-map[data-business] aside dl{margin:6px 0}
+body.world-page #farm-plot-map[data-business] aside dt{white-space:nowrap}
+body.world-page #farm-plot-map[data-business] aside dd{margin:0;text-align:right;overflow-wrap:anywhere}
+body.world-page #farm-plot-map[data-business] aside .farm-world-actions{display:flex;gap:8px;position:sticky;bottom:-10px;padding:6px 0 4px;background:#fff8e8}
+body.world-page #farm-plot-map[data-business] aside .business-plots-warn{font-size:15px}
 .plot-map-tone{display:inline-block;padding:0 7px;border:2px solid;border-radius:6px}
 .plot-map-tone[data-tone=mine]{background:#d9f5cf;border-color:#3fcf3a}
 .plot-map-tone[data-tone=new]{background:#fff1b8;border-color:#e0a800}
@@ -2896,16 +2902,30 @@ body.world-page.ui-v2.pc-frame nav.world-travel button[data-go=villageEntrance]{
 .plot-map-labels .plot-map-group-label[data-tone=mine]{background:#d9f5cf;border-color:#2f9f2b}
 .plot-map-labels .plot-map-group-label[data-tone=new]{background:#fff1b8;border-color:#c99000}
 @media(max-width:600px){
- #farm-plot-map[data-business] aside{left:8px;right:8px;bottom:8px;max-height:42dvh;padding:8px 12px;font-size:15px}
- #farm-plot-map[data-business] header small{display:none}
- #farm-plot-map[data-business] nav{top:112px}
+ body.world-page #farm-plot-map[data-business] aside{left:8px;right:8px;bottom:8px;max-height:42dvh;padding:8px 12px;font-size:15px}
+ body.world-page #farm-plot-map[data-business] header small{display:none}
+ body.world-page #farm-plot-map[data-business] nav{top:112px}
 }
 @media(orientation:landscape) and (max-height:520px){
- #farm-plot-map[data-business] header{left:8px;top:6px;max-width:300px;padding:6px 10px}
- #farm-plot-map[data-business] h2{font-size:20px;margin:0}
- #farm-plot-map[data-business] header p{margin:2px 0;font-size:15px}
- #farm-plot-map[data-business] header small{display:none}
- #farm-plot-map[data-business] nav{top:6px;right:8px}
- #farm-plot-map[data-business] aside{top:60px;bottom:6px;right:8px;left:auto;width:310px;max-height:none;font-size:15px}
- #farm-plot-map[data-business] .plot-map-status{bottom:6px;left:8px}
+ body.world-page #farm-plot-map[data-business] header{left:8px;top:6px;max-width:300px;padding:6px 10px}
+ body.world-page #farm-plot-map[data-business] h2{font-size:20px;margin:0}
+ body.world-page #farm-plot-map[data-business] header p{margin:2px 0;font-size:15px}
+ body.world-page #farm-plot-map[data-business] header small{display:none}
+ body.world-page #farm-plot-map[data-business] nav{top:6px;right:8px}
+ body.world-page #farm-plot-map[data-business] aside{top:60px;bottom:6px;right:8px;left:auto;width:370px;max-height:none;padding:6px 12px;font-size:15px}
+ body.world-page #farm-plot-map[data-business] aside label{margin:2px 0}
+ body.world-page #farm-plot-map[data-business] aside select{min-height:36px}
+ body.world-page #farm-plot-map[data-business] aside dl{gap:2px;margin:4px 0}
+ body.world-page #farm-plot-map[data-business] aside .business-plots-warn{margin:4px 0;padding:5px 8px;font-size:14px}
+ body.world-page #farm-plot-map[data-business] .plot-map-status{bottom:6px;left:8px}
 }
+/* 통장 내역 묶음(2026-11-30 대표님 "하나씩 표시하면 통장 내역이 복잡해진다. 갯수로 곱하게"): 같은 거래를 한 줄로, 누르면 낱개 */
+#farm-world-panel .bank-ledger-run details>summary{list-style:none;cursor:pointer;min-height:44px}
+#farm-world-panel .bank-ledger-run summary>div{display:flex;gap:8px;align-items:center}
+#farm-world-panel .bank-ledger-run details>summary::-webkit-details-marker{display:none}
+#farm-world-panel .bank-ledger-run summary .bank-ledger-label::after{content:' ▸';color:#8a6a4c}
+#farm-world-panel .bank-ledger-run details[open] summary .bank-ledger-label::after{content:' ▾'}
+#farm-world-panel .bank-ledger-run ol{list-style:none;margin:8px 0 0;padding:0 0 0 14px;border-left:3px solid #e3d3b4}
+#farm-world-panel .bank-ledger-run ol li{padding:7px 0;font-size:14px}
+#farm-world-panel .bank-ledger-run ol li:last-child{border-bottom:0}
+#farm-world-panel .bank-ledger-run ol .bank-ledger-amount{font-size:14px}
