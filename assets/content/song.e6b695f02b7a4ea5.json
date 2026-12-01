@@ -1,0 +1,28 @@
+{
+  "id": "turkish",
+  "title": "터키 행진곡",
+  "bpm": 130,
+  "duration": 32200,
+  "parts": {
+    "lead-guitar": {
+      "midi": "turkish-part-1-lead.mid",
+      "stem": "lead-guitar.mp3"
+    },
+    "rhythm-guitar": {
+      "midi": "turkish-part-3-guitar.mid",
+      "stem": "rhythm-guitar.mp3"
+    },
+    "bass": {
+      "midi": "turkish-part-4-bass.mid",
+      "stem": "bass.mp3"
+    },
+    "drums": {
+      "midi": "turkish-part-5-drums.mid",
+      "stem": "drums.mp3"
+    },
+    "trumpet": {
+      "midi": "turkish-part-6-trumpet.mid",
+      "stem": "trumpet.mp3"
+    }
+  }
+}
